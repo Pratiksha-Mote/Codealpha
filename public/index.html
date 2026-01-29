@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Chatbot 🤖</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px; }
+    h2 { color: #333; }
+    #chatbox {
+      width: 350px;
+      height: 400px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow-y: auto;
+      background-color: #fff;
+      margin-bottom: 10px;
+    }
+    #userInput {
+      width: 75%;
+      padding: 8px;
+    }
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+    }
+    p { margin: 5px 0; }
+  </style>
+</head>
+<body>
+
+<h2>College AI Chatbot 🤖</h2>
+
+<div id="chatbox"></div>
+
+<input type="text" id="userInput" placeholder="Ask something..." />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+  let input = document.getElementById("userInput").value;
+  if (!input) return;
+
+  // Show user message
+  document.getElementById("chatbox").innerHTML += "<p><b>You:</b> " + input + "</p>";
+  document.getElementById("userInput").value = "";
+
+  // Send message to backend
+  let response = await fetch("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: input })
+  });
+
+  let data = await response.json();
+
+  // Show bot reply
+  document.getElementById("chatbox").innerHTML += "<p><b>Bot:</b> " + data.reply + "</p>";
+
+  // Scroll chatbox to bottom
+  document.getElementById("chatbox").scrollTop = document.getElementById("chatbox").scrollHeight;
+}
+</script>
+
+</body>
+</html>
